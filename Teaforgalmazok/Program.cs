@@ -1,4 +1,7 @@
-﻿// deklaralas
+﻿// JMJU5U - Dluhi Dániel
+// jmju5u@inf.elte.hu
+
+// deklaralas
 // Vasarlas tipus definicio a top-level statementek miatt a file vegere kerult
 int n;
 int cegek;
