@@ -114,3 +114,39 @@ void Feldolgozas()
     }
     szamossag = napsorszamok.Count;
 }
+
+void KiIratas()
+{
+    if (Console.IsInputRedirected)
+    {
+        ProgEnvKiIratas();
+    }
+    else
+    {
+        KeziKiIratas();
+    }
+}
+
+void ProgEnvKiIratas()
+{
+    Console.Write(szamossag);
+    foreach (int nap in napsorszamok)
+    {
+        Console.Write($" {nap}");
+    }
+    Console.WriteLine();
+}
+
+void KeziKiIratas()
+{
+    Console.WriteLine();
+    if (szamossag == 0)
+    {
+        Console.WriteLine("Sajnos nincs olyan nap, amikor mindenhol 0 foknál melegebb várható.");
+    }
+    else
+    {
+        Console.WriteLine($"Összesen {szamossag} napon várható mindenhol 0 foknál melegebb.");
+        Console.WriteLine($"Ezek a következők: {string.Join(", ", napsorszamok.Select(nap => $"{nap}. nap"))}.");
+    }
+}
