@@ -5,11 +5,11 @@ int[,] ej;
 int szamossag;
 List<int> napsorszamok;
 // beolvasas
-// Beolvasas();
+Beolvasas();
 // feldolgozas
-// Feldolgozas();
+Feldolgozas();
 // kiiratas
-// KiIratas();
+KiIratas();
 
 void Beolvasas()
 {
@@ -105,7 +105,7 @@ void Feldolgozas()
     int i;
 
     napsorszamok = new List<int>();
-    for (i = 1; i < m; i++)
+    for (i = 1; i <= m; i++)
     {
         if (fagyfelett(i))
         {
