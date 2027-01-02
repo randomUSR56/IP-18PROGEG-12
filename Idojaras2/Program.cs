@@ -29,27 +29,24 @@ Console.WriteLine(
 );
 // c)
 Console.WriteLine("#");
-bool found = false;
-int k = 1;
-do
+int firstDrop = -1;
+for (int i = 1; i < n; i++)
 {
-    if (!found && !(napok[k].High < napok[k-1].Low))
+    if (napok[i].High < napok[i - 1].Low)
     {
-        k++;
-        continue;
+        firstDrop = i + 1;
+        break;
     }
-    else if (!found && (napok[k].High < napok[k-1].Low))
-    {
-        found = true;
-    }
-} while (!found);
-Console.WriteLine(k+1);
-
-//napok.Where(x => x.High < napok.Previous(x => x.Low)).FirstOrDefault(-1);
+}
+Console.WriteLine(firstDrop);
 // d)
 Console.WriteLine("#");
-Console.WriteLine(napok.IndexOf(napok.Where(x => x.Low <= 0 && x.High > 0).First())+1);
-
+int[] days = napok
+    .Select((x, i) => (x, day: i + 1))
+    .Where(t => t.x.Low <= 0 && t.x.High > 0)
+    .Select(t => t.day)
+    .ToArray();
+Console.WriteLine($"{days.Length} {string.Join(" ", days)}".TrimEnd());
 readonly record struct Nap
 {
     public int Low { get; init; }
@@ -57,11 +54,6 @@ readonly record struct Nap
 
     public Nap(int low, int high)
     {
-        if (low > high)
-        {
-            throw new Exception("Low cannot be greater than High.");
-        }
-
         Low = low;
         High = high;
     }
