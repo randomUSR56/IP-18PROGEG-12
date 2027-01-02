@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="Idojaras/Idojaras.csproj" />
   <Project Path="Idojaras2/Idojaras2.csproj" />
+  <Project Path="Idojaras3/Idojaras3.csproj" />
 </Solution>
